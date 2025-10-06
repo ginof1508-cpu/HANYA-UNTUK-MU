@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clara's Learning Hub 💖 - Made with Love by Ginof</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff6b9d;
+            --purple: #9d4edd;
+            --light-pink: #ffafcc;
+            --light-purple: #c77dff;
+            --white: #ffffff;
+            --light-bg: #fff5f7;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-purple) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            transition: background 1s ease;
+        }
+
+        body.night-mode {
+            background: linear-gradient(135deg, #4a1e6b 0%, #8b5fbf 100%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Romantic Header */
+        .romantic-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(157, 78, 221, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        body.night-mode .romantic-header {
+            background: linear-gradient(135deg, #8b5fbf 0%, #6d28d9 100%);
+        }
+
+        .romantic-header::before {
+            content: "💕";
+            font-size: 100px;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            opacity: 0.1;
+        }
+
+        .romantic-header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .romantic-message {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .love-note {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Love Timer */
+        .love-timer {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            backdrop-filter: blur(10px);
+        }
+
+        .timer-title {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timer-display {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Secret Messages */
+        .secret-message-btn {
+            background: var(--gold);
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .secret-message-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .secret-message {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 5px solid var(--pink);
+            animation: fadeIn 0.5s ease;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+        /* Love Meter - IMPROVED dengan konfirmasi */
+        .love-meter {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meter-question {
+            font-size: 1.4em;
+            color: var(--purple);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .meter-confirm-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .confirm-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+            display: none;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            border-radius: 15px;
+            transition: width 2s ease;
+            position: relative;
+            width: 0%;
+        }
+
+        .meter-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--purple);
+            transition: all 0.5s ease;
+            display: none;
+        }
+
+        .meter-sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.2);
+        }
+
+        .category-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .category-icon {
+            font-size: 2.5em;
+        }
+
+        .category-title {
+            font-size: 1.5em;
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #333;
+            border-left: 4px solid var(--pink);
+        }
+
+        .link-item:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .link-icon {
+            font-size: 1.5em;
+            width: 30px;
+            text-align: center;
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .link-description {
+            font-size: 0.85em;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .free-badge {
+            background: var(--pink);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            font-weight: 600;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Love Notes Section */
+        .love-notes {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .notes-title {
+            text-align: center;
+            color: var(--purple);
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .note-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--pink);
+            transition: all 0.3s ease;
+        }
+
+        .note-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+        }
+
+        .note-content {
+            font-style: italic;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Surprise Button */
+        .surprise-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(157, 78, 221, 0.4);
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .countdown-title {
+            color: var(--purple);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .countdown-timer {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--pink);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .romantic-header h1 {
+                font-size: 2em;
+            }
+            
+            .romantic-message {
+                font-size: 1.1em;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .meter-confirm-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        /* Special Effects */
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* Infinite Love Animation */
+        .infinite-love {
+            animation: infiniteLove 3s ease-in-out infinite;
+        }
+
+        @keyframes infiniteLove {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="container">
+        <!-- Romantic Header -->
+        <div class="romantic-header heartbeat">
+            <h1>💖 Clara's Learning Hub 💖</h1>
+            <div class="romantic-message" id="greeting">Selamat Datang Sayang! 🌟</div>
+            <div class="love-note">Dibuat dengan cinta oleh Ginof untuk membantumu belajar dan berkembang</div>
+            
+            <!-- Love Timer -->
+            <div class="love-timer">
+                <div class="timer-title">⏰ Waktu Kita Bersama:</div>
+                <div class="timer-display" id="loveTimer">Loading...</div>
+            </div>
+        </div>
+
+        <!-- Secret Messages -->
+        <div style="text-align: center; margin: 20px 0;">
+            <button class="secret-message-btn" onclick="showSecret(1)">💌 Pesan Cinta 1</button>
+            <button class="secret-message-btn" onclick="showSecret(2)">📜 Pesan Cinta 2</button>
+            <button class="secret-message-btn" onclick="showSecret(3)">🎁 Pesan Cinta 3</button>
+            <button class="secret-message-btn" onclick="showSecret(4)">💫 Pesan Cinta 4</button>
+            <button class="secret-message-btn" onclick="showSecret(5)">🌹 Pesan Cinta 5</button>
+        </div>
+
+        <div id="secretMessageContainer"></div>
+
+        <!-- Love Meter - IMPROVED dengan konfirmasi -->
+        <div class="love-meter">
+            <div class="meter-question">🤔 Apakah kamu ingin mengukur cinta Ginof kepada Clara?</div>
+            <div class="meter-confirm-buttons" id="confirmButtons">
+                <button class="confirm-btn yes-btn" onclick="startLoveMeasurement()">💖 Ya, Ukur Cintanya!</button>
+                <button class="confirm-btn no-btn" onclick="showNoMessage()">😢 Tidak, Nanti Saja</button>
+            </div>
+            <div class="meter-bar" id="meterBar">
+                <div class="meter-fill" id="loveMeter"></div>
+            </div>
+            <div class="meter-text" id="loveText"></div>
+        </div>
+
+        <!-- Surprise Section -->
+        <div class="surprise-section">
+            <button class="surprise-btn" onclick="createRomanticSurprise()">🎀 Klik untuk Kejutan Romantis! 🎀</button>
+        </div>
+
+        <!-- Love Notes -->
+        <div class="love-notes">
+            <div class="notes-title">💕 Catatan Cinta dari Ginof</div>
+            <div class="notes-grid">
+                <div class="note-card">
+                    <div class="note-content">"Clara, setiap kali kamu belajar, aku tahu masa depan cerah menantimu. Kamu hebat!"</div>
+                </div>
+                <div class="note-card">
+                    <div class="note-content">"Pintar itu penting, tapi yang lebih penting adalah semangat belajarmu yang tak pernah padam."</div>
+                </div>
+                <div class="note-card">
+                    <div class="note-content">"Clara, kamu adalah inspirasi. Cara kamu mengejar mimpi membuatku sangat bangga."</div>
+                </div>
+                <div class="note-card">
+                    <div class="note-content">"Ingat, di balik semua usaha kerasmu hari ini, ada hasil manis yang menunggu besok."</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Tools & Learning Resources - DIPERBANYAK -->
+        <div class="categories-grid">
+            <!-- Free AI Assistants -->
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">🤖</div>
+                    <h2 class="category-title">AI Assistants Gratis</h2>
+                </div>
+                <div class="links-list">
+                    <a href="https://chat.deepseek.com" target="_blank" class="link-item">
+                        <div class="link-icon">🚀</div>
+                        <div class="link-content">
+                            <div class="link-title">DeepSeek <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">AI assistant paling powerful dan gratis</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://chat.openai.com" target="_blank" class="link-item">
+                        <div class="link-icon">💬</div>
+                        <div class="link-content">
+                            <div class="link-title">ChatGPT <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">OpenAI ChatGPT yang populer</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://claude.ai" target="_blank" class="link-item">
+                        <div class="link-icon">🧠</div>
+                        <div class="link-content">
+                            <div class="link-title">Claude AI <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Analisis dokumen panjang, context luas</div>
+                        </div>
+                    </a>
+
+                    <a href="https://gemini.google.com" target="_blank" class="link-item">
+                        <div class="link-icon">⭐</div>
+                        <div class="link-content">
+                            <div class="link-title">Google Gemini <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Google AI assistant terintegrasi</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.perplexity.ai" target="_blank" class="link-item">
+                        <div class="link-icon">🔍</div>
+                        <div class="link-content">
+                            <div class="link-title">Perplexity AI <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">AI search engine dengan sumber</div>
+                        </div>
+                    </a>
+
+                    <a href="https://you.com" target="_blank" class="link-item">
+                        <div class="link-icon">🌐</div>
+                        <div class="link-content">
+                            <div class="link-title">You.com <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">AI search engine privacy-focused</div>
+                        </div>
+                    </a>
+
+                    <a href="https://phind.com" target="_blank" class="link-item">
+                        <div class="link-icon">💡</div>
+                        <div class="link-content">
+                            <div class="link-title">Phind <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">AI untuk technical questions</div>
+                        </div>
+                    </a>
+
+                    <a href="https://huggingface.co" target="_blank" class="link-item">
+                        <div class="link-icon">🤗</div>
+                        <div class="link-content">
+                            <div class="link-title">Hugging Face <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Model AI open source terbesar</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Academic Research -->
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">📚</div>
+                    <h2 class="category-title">Jurnal & Research Tools</h2>
+                </div>
+                <div class="links-list">
+                    <a href="https://scholar.google.com" target="_blank" class="link-item">
+                        <div class="link-icon">🎓</div>
+                        <div class="link-content">
+                            <div class="link-title">Google Scholar <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Pencarian artikel akademik terluas</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" class="link-item">
+                        <div class="link-icon">🏥</div>
+                        <div class="link-content">
+                            <div class="link-title">PubMed <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Database jurnal medis dan kesehatan</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://arxiv.org" target="_blank" class="link-item">
+                        <div class="link-icon">📄</div>
+                        <div class="link-content">
+                            <div class="link-title">arXiv <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Preprint scientific papers</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.researchgate.net" target="_blank" class="link-item">
+                        <div class="link-icon">🔬</div>
+                        <div class="link-content">
+                            <div class="link-title">ResearchGate <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Social network untuk researchers</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.sciencedirect.com" target="_blank" class="link-item">
+                        <div class="link-icon">📊</div>
+                        <div class="link-content">
+                            <div class="link-title">ScienceDirect <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Koleksi jurnal ilmiah Elsevier</div>
+                        </div>
+                    </a>
+
+                    <a href="https://ieeexplore.ieee.org" target="_blank" class="link-item">
+                        <div class="link-icon">⚡</div>
+                        <div class="link-content">
+                            <div class="link-title">IEEE Xplore <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Jurnal teknik dan komputer</div>
+                        </div>
+                    </a>
+
+                    <a href="https://link.springer.com" target="_blank" class="link-item">
+                        <div class="link-icon">🌐</div>
+                        <div class="link-content">
+                            <div class="link-title">SpringerLink <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Jurnal Springer Nature</div>
+                        </div>
+                    </a>
+
+                    <a href="https://doaj.org" target="_blank" class="link-item">
+                        <div class="link-icon">🔓</div>
+                        <div class="link-content">
+                            <div class="link-title">DOAJ <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Directory of Open Access Journals</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Writing & Productivity -->
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">✍️</div>
+                    <h2 class="category-title">Writing & Productivity</h2>
+                </div>
+                <div class="links-list">
+                    <a href="https://www.grammarly.com" target="_blank" class="link-item">
+                        <div class="link-icon">📝</div>
+                        <div class="link-content">
+                            <div class="link-title">Grammarly <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">AI writing assistant grammar & style</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://quillbot.com" target="_blank" class="link-item">
+                        <div class="link-icon">🔄</div>
+                        <div class="link-content">
+                            <div class="link-title">QuillBot <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">AI paraphrasing tool</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.notion.so" target="_blank" class="link-item">
+                        <div class="link-icon">🗂️</div>
+                        <div class="link-content">
+                            <div class="link-title">Notion <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">All-in-one workspace</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.zotero.org" target="_blank" class="link-item">
+                        <div class="link-icon">📑</div>
+                        <div class="link-content">
+                            <div class="link-title">Zotero <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Reference manager untuk research</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.mendeley.com" target="_blank" class="link-item">
+                        <div class="link-icon">📖</div>
+                        <div class="link-content">
+                            <div class="link-title">Mendeley <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Reference manager academic</div>
+                        </div>
+                    </a>
+
+                    <a href="https://hemingwayapp.com" target="_blank" class="link-item">
+                        <div class="link-icon">✒️</div>
+                        <div class="link-content">
+                            <div class="link-title">Hemingway Editor <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Writing style checker</div>
+                        </div>
+                    </a>
+
+                    <a href="https://trello.com" target="_blank" class="link-item">
+                        <div class="link-icon">📋</div>
+                        <div class="link-content">
+                            <div class="link-title">Trello <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Project management boards</div>
+                        </div>
+                    </a>
+
+                    <a href="https://asana.com" target="_blank" class="link-item">
+                        <div class="link-icon">✅</div>
+                        <div class="link-content">
+                            <div class="link-title">Asana <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Work management platform</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Learning Platforms -->
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">🎓</div>
+                    <h2 class="category-title">Learning Platforms</h2>
+                </div>
+                <div class="links-list">
+                    <a href="https://www.coursera.org" target="_blank" class="link-item">
+                        <div class="link-icon">📊</div>
+                        <div class="link-content">
+                            <div class="link-title">Coursera <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Online courses universitas top</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.khanacademy.org" target="_blank" class="link-item">
+                        <div class="link-icon">🎯</div>
+                        <div class="link-content">
+                            <div class="link-title">Khan Academy <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Free online courses semua subjek</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.edx.org" target="_blank" class="link-item">
+                        <div class="link-icon">🏫</div>
+                        <div class="link-content">
+                            <div class="link-title">edX <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">University courses Harvard, MIT</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.udemy.com" target="_blank" class="link-item">
+                        <div class="link-icon">💼</div>
+                        <div class="link-content">
+                            <div class="link-title">Udemy <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Online learning marketplace</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.futurelearn.com" target="_blank" class="link-item">
+                        <div class="link-icon">🌍</div>
+                        <div class="link-content">
+                            <div class="link-title">FutureLearn <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Online degrees UK universities</div>
+                        </div>
+                    </a>
+
+                    <a href="https://brilliant.org" target="_blank" class="link-item">
+                        <div class="link-icon">🧩</div>
+                        <div class="link-content">
+                            <div class="link-title">Brilliant <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Math & science interactive</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.skillshare.com" target="_blank" class="link-item">
+                        <div class="link-icon">🎨</div>
+                        <div class="link-content">
+                            <div class="link-title">Skillshare <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Creative online classes</div>
+                        </div>
+                    </a>
+
+                    <a href="https://learndigital.withgoogle.com/digitalgarage" target="_blank" class="link-item">
+                        <div class="link-icon">🔄</div>
+                        <div class="link-content">
+                            <div class="link-title">Google Digital Garage <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Free digital skills courses</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Study Tools & Resources -->
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">⚡</div>
+                    <h2 class="category-title">Study Tools & Resources</h2>
+                </div>
+                <div class="links-list">
+                    <a href="https://quizlet.com" target="_blank" class="link-item">
+                        <div class="link-icon">📚</div>
+                        <div class="link-content">
+                            <div class="link-title">Quizlet <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Flashcards dan study tools</div>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.wolframalpha.com" target="_blank" class="link-item">
+                        <div class="link-icon">🧮</div>
+                        <div class="link-content">
+                            <div class="link-title">Wolfram Alpha <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Computational knowledge engine</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.duolingo.com" target="_blank" class="link-item">
+                        <div class="link-icon">🗣️</div>
+                        <div class="link-content">
+                            <div class="link-title">Duolingo <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Fun language learning app</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.memrise.com" target="_blank" class="link-item">
+                        <div class="link-icon">🌎</div>
+                        <div class="link-content">
+                            <div class="link-title">Memrise <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Language learning native speakers</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.canva.com" target="_blank" class="link-item">
+                        <div class="link-icon">🎨</div>
+                        <div class="link-content">
+                            <div class="link-title">Canva <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Design tool untuk presentasi</div>
+                        </div>
+                    </a>
+
+                    <a href="https://photopea.com" target="_blank" class="link-item">
+                        <div class="link-icon">🖼️</div>
+                        <div class="link-content">
+                            <div class="link-title">Photopea <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Online Photoshop alternative</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.figma.com" target="_blank" class="link-item">
+                        <div class="link-icon">🎯</div>
+                        <div class="link-content">
+                            <div class="link-title">Figma <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Design tool collaborative</div>
+                        </div>
+                    </a>
+
+                    <a href="https://unsplash.com" target="_blank" class="link-item">
+                        <div class="link-icon">🖼️</div>
+                        <div class="link-content">
+                            <div class="link-title">Unsplash <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Free high-quality photos</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Coding & Development -->
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">💻</div>
+                    <h2 class="category-title">Coding & Development</h2>
+                </div>
+                <div class="links-list">
+                    <a href="https://github.com" target="_blank" class="link-item">
+                        <div class="link-icon">🐙</div>
+                        <div class="link-content">
+                            <div class="link-title">GitHub <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Platform hosting code terbesar</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.freecodecamp.org" target="_blank" class="link-item">
+                        <div class="link-icon">🆓</div>
+                        <div class="link-content">
+                            <div class="link-title">freeCodeCamp <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Learn coding gratis sertifikat</div>
+                        </div>
+                    </a>
+
+                    <a href="https://code.visualstudio.com" target="_blank" class="link-item">
+                        <div class="link-icon">⚡</div>
+                        <div class="link-content">
+                            <div class="link-title">VS Code <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Code editor populer powerful</div>
+                        </div>
+                    </a>
+
+                    <a href="https://developer.mozilla.org" target="_blank" class="link-item">
+                        <div class="link-icon">🌐</div>
+                        <div class="link-content">
+                            <div class="link-title">MDN Web Docs <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Web documentation terbaik</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.w3schools.com" target="_blank" class="link-item">
+                        <div class="link-icon">📖</div>
+                        <div class="link-content">
+                            <div class="link-title">W3Schools <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Tutorial web development</div>
+                        </div>
+                    </a>
+
+                    <a href="https://codepen.io" target="_blank" class="link-item">
+                        <div class="link-icon">🖊️</div>
+                        <div class="link-content">
+                            <div class="link-title">CodePen <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Social development environment</div>
+                        </div>
+                    </a>
+
+                    <a href="https://stackoverflow.com" target="_blank" class="link-item">
+                        <div class="link-icon">❓</div>
+                        <div class="link-content">
+                            <div class="link-title">Stack Overflow <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Q&A untuk programmers</div>
+                        </div>
+                    </a>
+
+                    <a href="https://leetcode.com" target="_blank" class="link-item">
+                        <div class="link-icon">💡</div>
+                        <div class="link-content">
+                            <div class="link-title">LeetCode <span class="free-badge">GRATIS</span></div>
+                            <div class="link-description">Practice coding interview</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Love Note -->
+        <div class="love-notes">
+            <div class="notes-title">💖 Untuk Clara, Cintaku</div>
+            <div class="note-card" style="text-align: center;">
+                <div class="note-content" style="font-size: 1.1em;">
+                    "Clara, setiap hari bersamamu adalah berkah. Melihatmu belajar dan berkembang membuatku semakin jatuh cinta. 
+                    Teruslah menjadi wanita kuat dan cerdas yang kukenal. Aku selalu mendukungmu dalam setiap langkah. 
+                    <strong>I love you to the moon and back! 🌙💫</strong>"
+                    <br><br>
+                    <em>- Dari Ginof yang selalu mencintaimu 💕</em>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Romantic configuration - DIPERBAIKI dengan tanggal jadian 13 Maret 2024
+        const LOVE_START_DATE = new Date('2024-03-13');
+        const SPECIAL_DATE = new Date('2025-03-13'); // Anniversary 1 tahun
+
+        // Secret messages database
+        const secretMessages = [
+            "💝 Clara, sejak 13 Maret 2024, hidupku penuh warna karena kamu! Aku bersyukur setiap hari memiliki wanita sepertimu.",
+            "🌟 Kamu adalah bintang yang menerangi hariku setiap hari! Teruslah bersinar dengan caramu yang unik.",
+            "📚 Aku bangga melihat semangat belajarmu yang tak pernah padam! Setiap pencapaian kecilmu adalah kebanggaan besar bagiku.",
+            "💖 Setiap detik bersamamu adalah anugerah terindah dalam hidupku! Kamu membuat hidupku berarti.",
+            "🎯 Clara, kamu bisa mencapai semua mimpimu! Aku percaya padamu dan akan selalu mendukungmu."
+        ];
+
+        // Romantic quotes database
+        const romanticQuotes = [
+            "Clara, kamu bisa melakukan apapun yang kamu impikan! Aku percaya padamu!",
+            "Setiap langkah kecil dalam belajarmu membawa pada kesuksesan besar!",
+            "Kecerdasan dan semangat belajarmu membuatku jatuh cinta setiap hari!",
+            "Kamu adalah wanita paling hebat yang pernah kukenal! Teruslah menjadi diri sendiri!",
+            "Belajarmu hari ini adalah investasi untuk masa depan cerah kita bersama!"
+        ];
+
+        // Initialize all romantic features - DIPERBAIKI
+        function initRomanticFeatures() {
+            createFloatingElements();
+            updateGreeting();
+            startLoveTimer();
+            startCountdown();
+            updateNightTheme();
+            createSparkles();
+            // Love meter TIDAK otomatis mulai, tunggu konfirmasi
+        }
+
+        // Create floating romantic elements
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const elements = ['💖', '💕', '🌸', '🎀', '✨', '🌹', '⭐', '🌙'];
+            
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDelay = Math.random() * 6 + 's';
+                element.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(element);
+            }
+        }
+
+        // Create sparkle effects
+        function createSparkles() {
+            const container = document.getElementById('floatingElements');
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Update greeting based on time
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = '';
+            
+            if (hour < 12) greeting = 'Selamat Pagi Sayang! 🌅';
+            else if (hour < 15) greeting = 'Selamat Siang Sayang! ☀️';
+            else if (hour < 18) greeting = 'Selamat Sore Sayang! 🌇';
+            else greeting = 'Selamat Malam Sayang! 🌙';
+            
+            document.getElementById('greeting').textContent = greeting + ' Semangat Belajarnya! 🎓';
+        }
+
+        // Love timer - menghitung sejak 13 Maret 2024
+        function startLoveTimer() {
+            function updateTimer() {
+                const now = new Date();
+                const diff = now - LOVE_START_DATE;
+                
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('loveTimer').textContent = 
+                    `${days} hari, ${hours} jam, ${minutes} menit bersama 💕`;
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 60000);
+        }
+
+        // Fungsi untuk memulai pengukuran cinta - DIPERBAIKI
+        function startLoveMeasurement() {
+            // Sembunyikan tombol konfirmasi
+            document.getElementById('confirmButtons').style.display = 'none';
+            
+            // Tampilkan meter bar dan text
+            document.getElementById('meterBar').style.display = 'block';
+            document.getElementById('loveText').style.display = 'block';
+            document.getElementById('loveText').textContent = "Mengukur cinta... 🌱";
+            
+            const meter = document.getElementById('loveMeter');
+            const text = document.getElementById('loveText');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                meter.style.width = progress + '%';
+                
+                // Update text berdasarkan progress
+                if (progress <= 20) {
+                    text.textContent = "Mengukur cinta Ginof... 🌱";
+                } else if (progress <= 40) {
+                    text.textContent = "Cinta sedang tumbuh... 💖";
+                } else if (progress <= 60) {
+                    text.textContent = "Cinta semakin dalam... 🌟";
+                } else if (progress <= 80) {
+                    text.textContent = "Cinta tanpa batas... ✨";
+                } else if (progress <= 99) {
+                    text.textContent = "Cinta mendekati tak terhingga... 💫";
+                } else {
+                    // Ketika mencapai 100%
+                    text.textContent = "Cinta Ginof untuk Clara: TAK TERHINGGA! ∞";
+                    text.classList.add('infinite-love');
+                    clearInterval(interval);
+                    
+                    // Tambahkan efek sparkle
+                    createLoveSparkles();
+                    
+                    // Tambahkan efek heartbeat pada text
+                    setTimeout(() => {
+                        text.style.animation = 'heartbeat 1.5s ease-in-out infinite';
+                    }, 1000);
+                }
+            }, 30);
+        }
+
+        // Fungsi ketika klik "Tidak"
+        function showNoMessage() {
+            const buttons = document.getElementById('confirmButtons');
+            buttons.innerHTML = `
+                <div style="color: var(--pink); font-size: 1.2em; font-style: italic;">
+                    😢 Oke, lain kali ya sayang... Tapi cintaku tetap tak terhingga untukmu! 💕
+                </div>
+                <button class="confirm-btn yes-btn" onclick="location.reload()" style="margin-top: 15px;">
+                    🔄 Ubah Pikiranku
+                </button>
+            `;
+        }
+
+        // Create sparkle effects untuk love meter
+        function createLoveSparkles() {
+            const meterBar = document.querySelector('.meter-bar');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'meter-sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    meterBar.appendChild(sparkle);
+                    
+                    // Hapus sparkle setelah selesai
+                    setTimeout(() => {
+                        if (sparkle.parentNode) {
+                            sparkle.parentNode.removeChild(sparkle);
+                        }
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        // Countdown to anniversary (13 Maret 2025)
+        function startCountdown() {
+            function updateCountdown() {
+                const now = new Date();
+                const diff = SPECIAL_DATE - now;
+                
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    
+                    document.getElementById('specialCountdown').textContent = 
+                        `${days} hari ${hours} jam ${minutes} menit menuju anniversary kita! 🎉`;
+                } else {
+                    document.getElementById('specialCountdown').textContent = 
+                        "Selamat Anniversary Sayang! 💝";
+                }
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+        }
+
+        // Show secret messages - DIPERBAIKI
+        function showSecret(id) {
+            const container = document.getElementById('secretMessageContainer');
+            
+            // Hapus pesan sebelumnya
+            container.innerHTML = '';
+            
+            // Buat pesan baru
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'secret-message';
+            messageDiv.innerHTML = `
+                <div style="font-size: 1.3em; color: var(--purple); margin-bottom: 10px;">
+                    💌 Pesan Rahasia #${id}
+                </div>
+                <div style="font-size: 1.1em; line-height: 1.6; color: #555;">
+                    ${secretMessages[id - 1]}
+                </div>
+                <div style="margin-top: 15px; font-style: italic; color: var(--pink);">
+                    - Dari Ginof yang selalu mencintaimu 💕
+                </div>
+            `;
+            
+            container.appendChild(messageDiv);
+            
+            // Auto hilang setelah 8 detik
+            setTimeout(() => {
+                messageDiv.style.animation = 'fadeOut 0.5s ease';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.parentNode.removeChild(messageDiv);
+                    }
+                }, 500);
+            }, 8000);
+        }
+
+        // Create romantic surprise
+        function createRomanticSurprise() {
+            // Change background temporarily
+            document.body.style.background = 'linear-gradient(135deg, #ffafcc 0%, #ffc8dd 100%)';
+            
+            // Show random romantic quote
+            const randomQuote = romanticQuotes[Math.floor(Math.random() * romanticQuotes.length)];
+            
+            // Create surprise message
+            const surprise = document.createElement('div');
+            surprise.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+                text-align: center;
+                z-index: 1000;
+                border: 3px solid var(--pink);
+            `;
+            surprise.innerHTML = `
+                <div style="font-size: 2em; margin-bottom: 15px;">💖</div>
+                <div style="font-size: 1.3em; color: var(--purple); margin-bottom: 10px;">${randomQuote}</div>
+                <div style="color: #666; font-style: italic;">Untuk Clara, dari Ginof yang selalu mencintaimu 💕</div>
+                <button onclick="this.parentElement.remove(); document.body.style.background = '';" 
+                        style="margin-top: 15px; padding: 10px 20px; background: var(--pink); color: white; border: none; border-radius: 15px; cursor: pointer;">
+                    Tutup
+                </button>
+            `;
+            
+            document.body.appendChild(surprise);
+            
+            // Add hearts explosion
+            createHeartsExplosion();
+        }
+
+        // Hearts explosion effect
+        function createHeartsExplosion() {
+            const container = document.getElementById('floatingElements');
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '💖';
+                    heart.style.cssText = `
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        font-size: 20px;
+                        pointer-events: none;
+                        animation: explode 1s ease-out forwards;
+                    `;
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 100 + Math.random() * 200;
+                    
+                    heart.style.setProperty('--angle', angle);
+                    heart.style.setProperty('--distance', distance + 'px');
+                    
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 1000);
+                }, i * 20);
+            }
+        }
+
+        // Add explode animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes explode {
+                0% { 
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% { 
+                    transform: translate(
+                        calc(-50% + cos(var(--angle)) * var(--distance)),
+                        calc(-50% + sin(var(--angle)) * var(--distance))
+                    ) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initRomanticFeatures);
+    </script>
+</body>
+</html>
